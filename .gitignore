@@ -27,3 +27,10 @@ compile_commands.json
 trajectories/
 runs/
 .cache/
+
+# AI tooling state
+.claude/
+.omc/
+
+# Browser exports
+*.html
