@@ -3,13 +3,13 @@
 > **This file is for AI agents** (Claude/opencode/aider/Cursor/your-own-agent) picking up this project at any point.
 > It tells you what this repo is, where we are, and how to work here.
 >
-> **Last updated**: 2026-05-21
+> **Progress**: [PLAN.md §10](plan/PLAN.md#10-进度追踪) tracks confirmed completion. See the [中文 Wiki](WIKI.md) for setup and tests.
 
 ---
 
 ## 1. What is this repo?
 
-**`mini-harness`**: A from-scratch evaluation harness for coding agents — built in 30 days (May 21 – Jun 19, 2026) as a job-search sprint targeting **DeepSeek Agent Harness Engineer**.
+**`mini-harness`**: A from-scratch evaluation harness for coding agents — a 30-day learning project targeting **DeepSeek Agent Harness Engineer**.
 
 ### Core philosophy
 - **No frameworks**. No LangChain, no LangGraph, no AutoGen. Every layer is hand-written.
@@ -39,7 +39,7 @@ Every module serves one goal: **let the harness drive a model through a long-hor
 
 ---
 
-## 2. Where are we? (Day 1 of 30, as of 2026-05-21)
+## 2. Where are we?
 
 ### Completed
 - [x] PLAN.md v3.0 — full 30-day plan with JD alignment
@@ -49,11 +49,11 @@ Every module serves one goal: **let the harness drive a model through a long-hor
 - [x] `docs/notes/paper_summaries.md` — Chinese summaries of referenced papers
 - [x] pi-mono learning map — maps each Day → reference code → interview Qs
 
-### Not yet started
-- Day 1: `experiments/day01_react_from_scratch.py` — user will build from scratch
+### Learning boundary
+- The learner writes each experiment from scratch. Agents prepare the environment, explain concepts and review the learner’s work. Only update progress after confirmation.
 
 ### Next tasks (in order of priority, but any order OK)
-1. **Day 1 review**: Re-reading Day 1 code, running 5-task experiment, writing `docs/notes/day01_review.md`
+1. **[Day 1](daily/day01.md)**: Study pi-mono, answer Q1/Q3/Q6, hand-write ReAct, then record five tasks in `docs/notes/day01_review.md`
 2. **Day 2**: Rewrite day01 as async with pydantic + httpx + structlog
 3. **Day 3**: Prompt Engineering A/B/C test (3 system prompts × 5+ tasks)
 4. **§零 of learning_map**: Linux containerization basics (namespaces, cgroups, seccomp) — finish before Day 8
@@ -99,11 +99,11 @@ mini-harness/
 ├── tools/             ← MCP tool server (not yet created)
 ├── agent/             ← Agent loop + memory + context + skills + subagent (not yet created)
 ├── harness/           ← Eval pipeline + failure analysis + trajectory (not yet created)
-├── experiments/       ← Day-by-day experiment scripts (day01 exists)
+├── experiments/       ← Learner-written experiments (planned)
 ├── docs/              ← Plan, daily briefs, notes, design docs
 │   ├── plan/PLAN.md       ← 30-day plan v3.0 (SINGLE SOURCE OF TRUTH)
 │   ├── daily/             ← 30 daily briefs (day01-day30)
-│   ├── notes/             ← Daily logs (day01 exists)
+│   ├── notes/             ← Reading notes and learner-written logs
 │   ├── design/            ← Architecture diagrams (empty, coming)
 │   ├── blog/              ← Blog drafts (empty, coming)
 │   ├── AGENT_CONTEXT.md   ← This file
@@ -115,7 +115,7 @@ mini-harness/
 ### Daily workflow
 1. User picks a Day N (any order OK)
 2. Read `docs/daily/dayNN.md` for today's tasks
-3. Build → test → commit
+3. User writes the experiment → review → test → commit
 4. Log to `docs/notes/dayNN.md` (≤30 lines: what was done, pitfalls, tomorrow's top 3, LOC/commit count)
 5. Push to `origin main`
 6. User tells me what's done → I update task status

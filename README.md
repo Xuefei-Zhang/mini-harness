@@ -7,6 +7,8 @@
 [![license](https://img.shields.io/badge/license-MIT-green)]()
 [![python](https://img.shields.io/badge/python-3.12-blue)]()
 
+[中文 Wiki · 安装与排错、离线测试、每日学习入口](docs/WIKI.md)
+
 ## Why this exists
 
 Most agent frameworks (LangChain, LangGraph, AutoGen) hide the interesting parts behind abstractions. This project rebuilds the core pieces from scratch with a system-engineering lens — every layer is small enough to read in one sitting.
@@ -33,20 +35,20 @@ Daily logs: [`docs/notes/`](docs/notes/)
 ## Quick start
 
 ```bash
-git clone <this-repo>
+git clone https://github.com/Xuefei-Zhang/mini-harness.git
 cd mini-harness
-./scripts/setup.sh           # creates .venv, installs deps, copies .env.example -> .env
-$EDITOR .env                 # add API keys for cloud providers (optional if using vLLM)
-
+./scripts/setup.sh           # syncs .venv and creates .env only if missing
 source .venv/bin/activate
+pytest -q scripts/tests      # offline setup checks
 ```
 
-Follow the daily briefs in `docs/daily/` to build each experiment from scratch.
-Day 1 produces `experiments/day01_react_from_scratch.py` — a ReAct agent with 3 tools and multi-provider support.
+Setup requires Bash, Git, uv and `python3`. It uses Python 3.12 and may download dependencies on the first run. Cloud API keys in `.env` are optional when using local vLLM.
+
+Follow the [Day 1 brief](docs/daily/day01.md) to hand-write `experiments/day01_react_from_scratch.py`, a ReAct agent with three tools and a local vLLM provider.
 
 ```bash
 # After Day 1 is complete:
-python experiments/day01_react_from_scratch.py "What is 17 * 23 + 5?"
+python experiments/day01_react_from_scratch.py --provider vllm "What is 17 * 23 + 5?"
 ```
 
 ## Layout
